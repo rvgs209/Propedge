@@ -54,72 +54,58 @@ def players():
 @app.get("/player/{player_id}/gamelogs")
 def player_gamelogs(player_id: int):
 
-  return [
-    
-    {
-    "date": "2026-05-01",
-    "hits": 2,
-    "homeAway": "home"
-},
-{
-    "date": "2026-05-02",
-    "hits": 0,
-    "homeAway": "away"
-},
-{
-    "date": "2026-05-03",
-    "hits": 1,
-    "homeAway": "home"
-},
-{
-    "date": "2026-05-04",
-    "hits": 3,
-    "homeAway": "away"
-},
-{
-    "date": "2026-05-05",
-    "hits": 1,
-    "homeAway": "home"
-},
-    {"date": "2026-05-06", "hits": 0},
-    {"date": "2026-05-07", "hits": 0},
-    {"date": "2026-05-08", "hits": 2},
-    {"date": "2026-05-09", "hits": 1},
-    {"date": "2026-05-10", "hits": 4},
-    {"date": "2026-05-11", "hits": 0},
-    {"date": "2026-05-12", "hits": 2},
-    {"date": "2026-05-13", "hits": 1},
-    {"date": "2026-05-14", "hits": 0},
-    {"date": "2026-05-15", "hits": 3},
-    {"date": "2026-05-16", "hits": 1},
-    {"date": "2026-05-17", "hits": 2},
-    {"date": "2026-05-18", "hits": 0},
-    {"date": "2026-05-19", "hits": 0},
-    {"date": "2026-05-20", "hits": 1},
-    {"date": "2026-05-21", "hits": 2},
-    {"date": "2026-05-22", "hits": 3},
-    {"date": "2026-05-23", "hits": 0},
-    {"date": "2026-05-24", "hits": 1},
-    {"date": "2026-05-25", "hits": 2},
-    {"date": "2026-05-26", "hits": 0},
-    {"date": "2026-05-27", "hits": 1},
-    {"date": "2026-05-28", "hits": 4},
-    {"date": "2026-05-29", "hits": 2},
-    {"date": "2026-05-30", "hits": 1}
-]
+    if player_id == 1:
+
+        return [
+            {"date": "2026-05-01", "hits": 2, "homeAway": "home"},
+            {"date": "2026-05-02", "hits": 0, "homeAway": "away"},
+            {"date": "2026-05-03", "hits": 1, "homeAway": "home"},
+            {"date": "2026-05-04", "hits": 3, "homeAway": "away"},
+            {"date": "2026-05-05", "hits": 1, "homeAway": "home"},
+            {"date": "2026-05-06", "hits": 0, "homeAway": "away"},
+            {"date": "2026-05-07", "hits": 2, "homeAway": "home"},
+            {"date": "2026-05-08", "hits": 1, "homeAway": "away"},
+            {"date": "2026-05-09", "hits": 4, "homeAway": "home"},
+            {"date": "2026-05-10", "hits": 2, "homeAway": "away"}
+        ]
+
+    if player_id == 2:
+
+        return [
+            {"date": "2026-05-01", "hits": 1, "homeAway": "away"},
+            {"date": "2026-05-02", "hits": 1, "homeAway": "home"},
+            {"date": "2026-05-03", "hits": 0, "homeAway": "away"},
+            {"date": "2026-05-04", "hits": 0, "homeAway": "home"},
+            {"date": "2026-05-05", "hits": 2, "homeAway": "away"},
+            {"date": "2026-05-06", "hits": 3, "homeAway": "home"},
+            {"date": "2026-05-07", "hits": 0, "homeAway": "away"},
+            {"date": "2026-05-08", "hits": 1, "homeAway": "home"},
+            {"date": "2026-05-09", "hits": 0, "homeAway": "away"},
+            {"date": "2026-05-10", "hits": 2, "homeAway": "home"}
+        ]
+
+    return []
 @app.get("/player/{player_id}/h2h")
 def player_h2h(player_id: int):
 
-    return {
-        "pitcher": "Yamamoto",
+    if player_id == 1:
+        return {
+            "pitcher": "Yamamoto",
+            "atBats": 24,
+            "hits": 9,
+            "homeRuns": 2,
+            "strikeouts": 5,
+            "average": ".375"
+        }
 
-        "atBats": 24,
+    if player_id == 2:
+        return {
+            "pitcher": "Kim",
+            "atBats": 18,
+            "hits": 4,
+            "homeRuns": 1,
+            "strikeouts": 7,
+            "average": ".222"
+        }
 
-        "hits": 9,
-
-        "homeRuns": 2,
-
-        "strikeouts": 5,
-
-        "average": ".375"
-    }
+    return {}
