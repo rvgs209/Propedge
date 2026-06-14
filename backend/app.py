@@ -107,3 +107,19 @@ def player_gamelogs(player_id: int):
     {"date": "2026-05-29", "hits": 2},
     {"date": "2026-05-30", "hits": 1}
 ]
+@app.get("/player/{player_id}/h2h")
+def player_h2h(player_id: int):
+
+    return {
+        "pitcher": "Yamamoto",
+
+        "atBats": 24,
+
+        "hits": 9,
+
+        "homeRuns": 2,
+
+        "strikeouts": 5,
+
+        "average": ".375"
+    }
