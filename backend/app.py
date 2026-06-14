@@ -51,3 +51,59 @@ def players():
             "pattern": "Hot → Cold → Hot"
         }
     ]
+@app.get("/player/{player_id}/gamelogs")
+def player_gamelogs(player_id: int):
+
+  return [
+    
+    {
+    "date": "2026-05-01",
+    "hits": 2,
+    "homeAway": "home"
+},
+{
+    "date": "2026-05-02",
+    "hits": 0,
+    "homeAway": "away"
+},
+{
+    "date": "2026-05-03",
+    "hits": 1,
+    "homeAway": "home"
+},
+{
+    "date": "2026-05-04",
+    "hits": 3,
+    "homeAway": "away"
+},
+{
+    "date": "2026-05-05",
+    "hits": 1,
+    "homeAway": "home"
+},
+    {"date": "2026-05-06", "hits": 0},
+    {"date": "2026-05-07", "hits": 0},
+    {"date": "2026-05-08", "hits": 2},
+    {"date": "2026-05-09", "hits": 1},
+    {"date": "2026-05-10", "hits": 4},
+    {"date": "2026-05-11", "hits": 0},
+    {"date": "2026-05-12", "hits": 2},
+    {"date": "2026-05-13", "hits": 1},
+    {"date": "2026-05-14", "hits": 0},
+    {"date": "2026-05-15", "hits": 3},
+    {"date": "2026-05-16", "hits": 1},
+    {"date": "2026-05-17", "hits": 2},
+    {"date": "2026-05-18", "hits": 0},
+    {"date": "2026-05-19", "hits": 0},
+    {"date": "2026-05-20", "hits": 1},
+    {"date": "2026-05-21", "hits": 2},
+    {"date": "2026-05-22", "hits": 3},
+    {"date": "2026-05-23", "hits": 0},
+    {"date": "2026-05-24", "hits": 1},
+    {"date": "2026-05-25", "hits": 2},
+    {"date": "2026-05-26", "hits": 0},
+    {"date": "2026-05-27", "hits": 1},
+    {"date": "2026-05-28", "hits": 4},
+    {"date": "2026-05-29", "hits": 2},
+    {"date": "2026-05-30", "hits": 1}
+]
