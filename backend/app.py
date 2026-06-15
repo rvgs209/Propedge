@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+import requests
 app = FastAPI()
 
 app.add_middleware(
@@ -54,35 +54,54 @@ def players():
 @app.get("/player/{player_id}/gamelogs")
 def player_gamelogs(player_id: int):
 
+
     if player_id == 1:
 
-        return [
-            {"date": "2026-05-01", "hits": 2, "homeAway": "home"},
-            {"date": "2026-05-02", "hits": 0, "homeAway": "away"},
-            {"date": "2026-05-03", "hits": 1, "homeAway": "home"},
-            {"date": "2026-05-04", "hits": 3, "homeAway": "away"},
-            {"date": "2026-05-05", "hits": 1, "homeAway": "home"},
-            {"date": "2026-05-06", "hits": 0, "homeAway": "away"},
-            {"date": "2026-05-07", "hits": 2, "homeAway": "home"},
-            {"date": "2026-05-08", "hits": 1, "homeAway": "away"},
-            {"date": "2026-05-09", "hits": 4, "homeAway": "home"},
-            {"date": "2026-05-10", "hits": 2, "homeAway": "away"}
-        ]
+        url = (
+            "https://statsapi.mlb.com/api/v1/people/"
+            "592450/stats"
+            "?stats=gameLog"
+            "&group=hitting"
+        )
 
-    if player_id == 2:
+        response = requests.get(url).json()
 
-        return [
-            {"date": "2026-05-01", "hits": 1, "homeAway": "away"},
-            {"date": "2026-05-02", "hits": 1, "homeAway": "home"},
-            {"date": "2026-05-03", "hits": 0, "homeAway": "away"},
-            {"date": "2026-05-04", "hits": 0, "homeAway": "home"},
-            {"date": "2026-05-05", "hits": 2, "homeAway": "away"},
-            {"date": "2026-05-06", "hits": 3, "homeAway": "home"},
-            {"date": "2026-05-07", "hits": 0, "homeAway": "away"},
-            {"date": "2026-05-08", "hits": 1, "homeAway": "home"},
-            {"date": "2026-05-09", "hits": 0, "homeAway": "away"},
-            {"date": "2026-05-10", "hits": 2, "homeAway": "home"}
-        ]
+        splits = response["stats"][0]["splits"]
+
+        games = []
+
+        for game in splits:
+
+            games.append({
+    "date": game["date"],
+
+    "hits": int(
+        game["stat"].get("hits", 0)
+    ),
+
+    "runs": int(
+        game["stat"].get("runs", 0)
+    ),
+
+    "rbi": int(
+        game["stat"].get("rbi", 0)
+    ),
+
+    "homeRuns": int(
+        game["stat"].get("homeRuns", 0)
+    ),
+
+    "strikeOuts": int(
+        game["stat"].get("strikeOuts", 0)
+    ),
+
+    "homeAway":
+        "home"
+        if game["isHome"]
+        else "away"
+})
+
+        return games
 
     return []
 @app.get("/player/{player_id}/h2h")
@@ -109,3 +128,50 @@ def player_h2h(player_id: int):
         }
 
     return {}
+@app.get("/mlb-test")
+def mlb_test():
+
+    url = (
+        "https://statsapi.mlb.com/api/v1/people/592450"
+    )
+
+    response = requests.get(url)
+
+    return response.json()
+@app.get("/judge-stats")
+def judge_stats():
+
+    url = (
+        "https://statsapi.mlb.com/api/v1/people/"
+        "592450/stats"
+        "?stats=gameLog"
+        "&group=hitting"
+    )
+
+    response = requests.get(url)
+
+    return response.json()
+@app.get("/judge-hits")
+def judge_hits():
+
+    url = (
+        "https://statsapi.mlb.com/api/v1/people/"
+        "592450/stats"
+        "?stats=gameLog"
+        "&group=hitting"
+    )
+
+    response = requests.get(url).json()
+
+    splits = response["stats"][0]["splits"]
+
+    games = []
+
+    for game in splits:
+
+        games.append({
+            "date": game["date"],
+            "hits": int(game["stat"].get("hits", 0))
+        })
+
+    return games
